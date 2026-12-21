@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "openclaw": {
+      "type": "local",
+      "command": [
+        "ssh",
+        "-o", "BatchMode=yes",
+        "-o", "IdentitiesOnly=yes",
+        "-o", "ConnectTimeout=10",
+        "-o", "ServerAliveInterval=30",
+        "-o", "ServerAliveCountMax=3",
+        "-i", "/home/youruser/.ssh/openclaw_tunnel",
+        "user@gateway-host",
+        "/path/to/node /path/to/openclaw/dist/index.js mcp serve"
+      ],
+      "enabled": true
+    }
+  }
+}
