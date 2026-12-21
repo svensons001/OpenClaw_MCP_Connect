@@ -85,6 +85,23 @@ Run a raw MCP handshake through the same SSH path from the OpenWork host:
 
 Expected: an `initialize` result with `serverInfo.name = "openclaw"`, followed by a `tools/list` result containing the tools above.
 
+## Desktop tunnel convention (port 18799)
+
+The MCP bridge in this repo opens its **own SSH connection** (stdio) and does
+not need any forwarded port. The convention below matters for desktop **UI**
+clients (Control UI, overlays) on the OpenWork host:
+
+- The OpenClaw gateway listens on loopback only (`127.0.0.1:18789` on the
+  gateway host); other machines must tunnel to reach it.
+- On the reference desktop (`sven-HM90`), the systemd user service
+  `openclaw-tunnel.service` (linger-enabled, `Restart=always`, dedicated key
+  `~/.ssh/openclaw_tunnel`) forwards `127.0.0.1:18799` → `127.0.0.1:18789`
+  on the gateway host.
+- Port **18799** is deliberate: the Clowy Gateway Desktop app's own tunnel
+  binds local 18789 (password auth, no auto-reconnect as of 0.8.6). Separate
+  ports let both tunnels run in parallel; the app tunnel is optional/fallback.
+- Rule: point new desktop clients and overlays at `http://127.0.0.1:18799`.
+
 ## Security
 
 - `messages_send` posts into **live conversations**. Only connect agents you trust, and keep the SSH key dedicated to this integration.
