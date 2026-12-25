@@ -111,9 +111,7 @@ clients (Control UI, overlays) on the OpenWork host:
 
 ## License
 
-Dual-licensed — choose either:
-
-MIT License - Copyright (c) 2026 Sven Hotzkow
 MIT License - Copyright (c) 2026 Sven Hotzkow
 
-Copyright (c) 2026 Sven Hotzkow
+See [LICENSE](LICENSE) for the full text.
+
